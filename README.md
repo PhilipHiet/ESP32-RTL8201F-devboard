@@ -32,3 +32,41 @@ Check out the [firmware-examples](firmware-examples) for more details.
 
 ## Stability
 The main goal was to have a more stable link than the onboard wifi and with packet-loss around .00003% in my test I think it's pretty stable.
+
+### Ethernet instability when WiFi/Bluetooth is enabled
+Enabling WiFi or Bluetooth while Ethernet is running can make the Ethernet link unstable on this board. A working workaround is to force the RTL8201F PHY to 10 Mbit/s; once the wireless radios are disabled again, auto-negotiation can be restored to use 100 Mbit/s.
+
+The snippets below use the Arduino-ESP32 3.2+ API. Older cores (including the 2.x core still used by some PlatformIO `espressif32` releases) do not expose `ETH.setLinkSpeed()` or `ETH.setAutoNegotiation()`; use Arduino-ESP32 3.2+ or an ESP-IDF 5.x project if you need this workaround.
+
+Force 10 Mbit/s before starting Ethernet:
+
+```cpp
+#include <ETH.h>
+
+void ethernetBegin10Mbit() {
+  ETH.setAutoNegotiation(false);  // required before changing the speed
+  ETH.setLinkSpeed(10);           // 10 Mbit/s, full duplex
+  ETH.begin();
+}
+```
+
+Restore auto-negotiation at runtime, for example after turning WiFi/Bluetooth off. This restarts the interface, so expect a short link drop and IP reconfiguration:
+
+```cpp
+void ethernetUseAutoSpeed() {
+  ETH.end();
+  ETH.setAutoNegotiation(true);
+  ETH.begin();
+}
+```
+
+To drop back to 10 Mbit/s later, restart the interface the same way:
+
+```cpp
+void ethernetUse10Mbit() {
+  ETH.end();
+  ETH.setAutoNegotiation(false);
+  ETH.setLinkSpeed(10);
+  ETH.begin();
+}
+```
