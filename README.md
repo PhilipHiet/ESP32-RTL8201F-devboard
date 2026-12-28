@@ -6,7 +6,7 @@ A simple ESP32 devboard with WiFi and Ethernet using the RTL8201F transceiver in
 
 The schematics are based on the [esp-32-poe-dev project by @jorticus](https://github.com/jorticus/esp32-poe-dev) but using the ESP32-WROOM-32E module instead of a barebone ESP32.
 
-This board is designed as a 4-layer PCB and is optimized for cheap assembly with JLCPCB. So using basic parts where possible and a custom ESP32-WROOM-32E footrpint so the minimum via-hole-size is 0.3mm.
+This board is designed as a 4-layer PCB and is optimized for cheap assembly with JLCPCB. So using basic parts where possible and a custom ESP32-WROOM-32E footprint so the minimum via-hole-size is 0.3mm.
 
 ## Assembly
 ![assebled board](images/assembled_board.png)
@@ -14,7 +14,7 @@ This board is designed as a 4-layer PCB and is optimized for cheap assembly with
 The boards were fully assembled by JLCPCB (except for the pinheaders).
 The necessary production files are included under pcb/jilcpcb.
 
-In the first interation I chose the wrong 3.3V LDO and had to amnually swap those. The uploaded board- and assembly-files are already fixed.
+In the first interation I chose the wrong 3.3V LDO and had to manually swap those. The uploaded board- and assembly-files are already fixed.
 
 ## Development using platform.io
 Save the [esp32-rtl8201f-devboard.json](esp32-rtl8201f-devboard.json) into the `boards` directory of your platform.io project. Creating the folder if it doesn't exist yet.
